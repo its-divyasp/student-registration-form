@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!-- This line makes the page fit on mobile screens -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Student Registration Form</title>
+
+    <!-- Our own stylesheet -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- jQuery library from CDN. It must load before script.js -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+    <main class="page">
+
+        <!-- Form card -->
+        <section class="card">
+            <h1>Online Student Registration</h1>
+            <p class="subtitle">Fill in the details below to register.</p>
+
+            <!--
+                action="process.php"  -> where the form data goes
+                method="post"         -> data is sent in the request body, not the URL
+                novalidate            -> we use our own validation messages
+            -->
+            <form id="registrationForm" action="process.php" method="post" novalidate>
+
+                <!-- ============ SECTION 1: PERSONAL INFORMATION ============ -->
+                <h2 class="section-title">Personal Information</h2>
+
+                <!-- 1. Full Name -->
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" name="full_name" placeholder="e.g. Ananya Sharma">
+                    <span class="error" id="fullNameError"></span>
+                </div>
+
+                <!-- 2. Email Address -->
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="e.g. ananya@example.com">
+                    <span class="error" id="emailError"></span>
+                </div>
+
+                <!-- 3. Phone Number -->
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" placeholder="10 digit number">
+                    <span class="error" id="phoneError"></span>
+                </div>
+
+                <!-- 4. Date of Birth -->
+                <div class="form-group">
+                    <label for="dob">Date of Birth</label>
+                    <!-- max is set to today by script.js so future dates cannot be picked -->
+                    <input type="date" id="dob" name="dob">
+                    <span class="error" id="dobError"></span>
+                </div>
+
+                <!-- 5. Gender -->
+                <div class="form-group">
+                    <label>Gender</label>
+                    <div class="radio-row">
+                        <label class="radio-label">
+                            <input type="radio" name="gender" value="Male"> Male
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="gender" value="Female"> Female
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="gender" value="Other"> Other
+                        </label>
+                    </div>
+                    <span class="error" id="genderError"></span>
+                </div>
+
+                <!-- ============ SECTION 2: EDUCATIONAL INFORMATION ============ -->
+                <h2 class="section-title">Educational Information</h2>
+
+                <!-- 6. USN (University Seat Number) -->
+                <div class="form-group">
+                    <label for="usn">USN (University Seat Number)</label>
+                    <input type="text" id="usn" name="usn" placeholder="e.g. 1VT21CS001" maxlength="10">
+                    <span class="error" id="usnError"></span>
+                </div>
+
+                <!-- 7. Course -->
+                <div class="form-group">
+                    <label for="course">Course</label>
+                    <select id="course" name="course">
+                        <option value="">-- Select your course --</option>
+                        <option value="Computer Science">Computer Science</option>
+                        <option value="Information Science">Information Science</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Mechanical">Mechanical</option>
+                        <option value="Civil">Civil</option>
+                    </select>
+                    <span class="error" id="courseError"></span>
+                </div>
+
+                <!-- ============ SECTION 3: ADDRESS INFORMATION ============ -->
+                <h2 class="section-title">Address Information</h2>
+
+                <!-- 8. Address -->
+                <div class="form-group">
+                    <label for="address">Address</label>
+                    <textarea id="address" name="address" rows="3" placeholder="House number, street, city"></textarea>
+                    <span class="error" id="addressError"></span>
+                </div>
+
+                <!-- ============ SECTION 4: ACCOUNT SECURITY ============ -->
+                <h2 class="section-title">Account Security</h2>
+
+                <!-- 9. Password -->
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="At least 8 characters">
+                    <span class="error" id="passwordError"></span>
+                </div>
+
+                <!-- 10. Confirm Password -->
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" name="confirm_password" placeholder="Type the password again">
+                    <span class="error" id="confirmPasswordError"></span>
+                </div>
+
+                <!-- Buttons: submit sends the form, reset clears it -->
+                <div class="button-row">
+                    <button type="submit" class="btn primary">Submit</button>
+                    <button type="reset" class="btn secondary">Reset</button>
+                </div>
+
+            </form>
+        </section>
+
+    </main>
+
+    <!-- Our own JavaScript file. It loads after jQuery so $ is ready. -->
+    <script src="script.js"></script>
+
+</body>
+</html>
